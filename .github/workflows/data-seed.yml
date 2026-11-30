@@ -91,7 +91,12 @@ jobs:
         env:
           OS_PROFILE: ${{ inputs.os_profile }}
         run: |
-          brew install blacktop/tap/ipsw
+          # blacktop/ipsw 3.1.756 universal release, checksum pinned (its Homebrew cask fails to load on the runner)
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/ipsw.tgz" https://github.com/blacktop/ipsw/releases/download/v3.1.756/ipsw_3.1.756_macOS_universal.tar.gz
+          echo "5a103ccb8531544743152f9b09d72fcb0b647ac36d3cae90d120967cb0ab3403  $RUNNER_TEMP/ipsw.tgz" | shasum -a 256 -c -
+          mkdir -p "$RUNNER_TEMP/ipsw" && tar -xzf "$RUNNER_TEMP/ipsw.tgz" -C "$RUNNER_TEMP/ipsw"
+          sudo install -m 755 "$RUNNER_TEMP/ipsw/ipsw" /usr/local/bin/ipsw
+          ipsw version
           image=$(python3 ../device/scripts/fetch-os-volume.py . "$OS_PROFILE" .cache/firmware/target-volumes | tail -1)
           mkdir -p .cache/firmware/target-volumes/os-mount
           hdiutil attach -readonly -nobrowse -owners off -imagekey diskimage-class=CRawDiskImage \

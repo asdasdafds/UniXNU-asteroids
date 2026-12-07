@@ -10,7 +10,7 @@ commit = "e31e90a24c27ad6cbe981650d12a1a4124065b03"
 commit = "7edb88fbae296fb7c8ce2f64e115e116e566d51c"
 
 [source."ShengNovatekTouch"]
-commit = "3b44b1b7603eaadae942ea44ddc51bdcc48ad060"
+commit = "988239b0b146cad7399892b9e9916895b95448af"
 
 [source."Sm8550Platform"]
 commit = "a9f45dc60c035084b95463781538380f4c3606c9"

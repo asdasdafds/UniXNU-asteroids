@@ -23,7 +23,7 @@ CONFIG_XNU_OWNER_BOOT_MANIFEST=y
 CONFIG_XNU_OWNER_DATA_MOUNT=y
 CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
 # The iOS 27 Data seed's volume UUID (its seed.json); replaced once the seed is built.
-CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
+CONFIG_XNU_OWNER_DATA_VOLUME_UUID="2A0D2E09-5EF7-4C0F-87B5-3AAB96AB3F8E"
 # The PMK8550 RTC behind the SPMI arbiter, which ArmDTPlatform forwards the calendar to (as on iPadOS 17).
 CONFIG_XNU_QCOM_PMIC_RTC=y
 # The display (scripts/build-native-legacy-display-27.py) carries the HID input and NativeAdreno's staged classes, as on 17;

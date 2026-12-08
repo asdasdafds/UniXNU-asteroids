@@ -117,8 +117,16 @@ jobs:
           # Setup is marked on the 32 MiB seed, before the grow: skip-setup mounts its image read-write, and on the grown 200 GiB
           # container that kept the step busy for over 15 minutes (run 40478905791). The grow keeps the files and the volume UUID.
           base=build/owner-data-32.dbr
+          if [ "$OS_PROFILE" = ios-27.0.1-24A446 ]; then
+            # Keyboard dock loop on iOS 27: an empty offline dictation status (filipnavara/UniXNU 5b2b595), merged into the
+            # small seed before the grow (on the grown 200 GiB container the runner ran out of resources).
+            curl -fsSL --retry 3 -o scripts/seed-data-prefs.py \
+              https://raw.githubusercontent.com/filipnavara/UniXNU/5b2b59516efa31e2da8ef5160212367d2aa4c00d/scripts/seed-data-prefs.py
+            python3 scripts/seed-data-prefs.py "$base" build/owner-data-32-prefs.dbr com.apple.assistant.support 'Offline Dictation Status' '{}'
+            base=build/owner-data-32-prefs.dbr
+          fi
           if [ "$SKIP_SETUP" = true ]; then
-            python3 scripts/seed-data-skip-setup.py build/owner-data-32.dbr build/owner-data-32-setup.dbr --build="$build"
+            python3 scripts/seed-data-skip-setup.py "$base" build/owner-data-32-setup.dbr --build="$build"
             base=build/owner-data-32-setup.dbr
           fi
           python3 scripts/seed-data-grow.py --gib "$GROW_GIB" "$base" out-seed/data.dbr
